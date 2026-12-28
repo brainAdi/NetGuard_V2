@@ -401,4 +401,111 @@ th:first-child { padding-left: 12px; }
   * { transition: none !important; }
 }
 
+/* ---- model comparison ---- */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.compare-btn {
+  color: var(--lilac);
+  border-color: rgba(160, 140, 255, 0.4);
+}
+.compare-btn:hover {
+  color: var(--glow);
+  border-color: var(--violet);
+  background: rgba(160, 140, 255, 0.12);
+}
+.compare-meta { font-size: 12px; }
+.compare-stack { display: grid; gap: 16px; }
+.compare-state {
+  padding: 24px 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.compare-error {
+  color: var(--lilac);
+  border-color: rgba(160, 140, 255, 0.45);
+}
+.compare-banner {
+  padding: 14px 20px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.compare-banner strong,
+.compare-banner code {
+  color: var(--glow);
+  font-weight: 500;
+}
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.compare-card {
+  padding: 20px;
+  transition: border-color 0.2s var(--ease);
+}
+.compare-card-win {
+  border-color: var(--violet);
+  background: linear-gradient(180deg, rgba(160, 140, 255, 0.08) 0%, var(--surface) 65%);
+}
+.compare-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.compare-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.compare-title i,
+.k-xgb {
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+}
+.k-xgb { background: var(--violet); }
+.compare-badge {
+  font: 500 11px var(--mono);
+  color: var(--void);
+  background: var(--violet);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.compare-acc {
+  margin: 16px 0 0;
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--glow);
+}
+.compare-sub {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.compare-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  margin: 18px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.compare-metrics dt { font-size: 12px; color: var(--muted); }
+.compare-metrics dd { margin: 4px 0 0; font-size: 14px; color: var(--ink); }
+.compare-chart-panel { padding: 20px; }
+.compare-chart-panel h3 { margin: 0; font-size: 14px; font-weight: 500; color: var(--muted); }
+.compare-chart-wrap { position: relative; height: 220px; }
+
+@media (max-width: 760px) {
+  .compare-grid { grid-template-columns: 1fr; }
+}
+
 :focus-visible { outline: 2px solid var(--lilac); outline-offset: 2px; }

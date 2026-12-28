@@ -15,12 +15,12 @@ import logging
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.database import FlowLog, SessionLocal, init_db
-from api.inference import Detector
+from api.inference import ARTIFACTS, Detector
 from api.schemas import FlowEvent, IngestRequest
 from api.schemas import FlowEvent, IngestRequest, VolumetricEvent, VolumetricIngestRequest
 
@@ -114,6 +114,17 @@ def _classify_and_store(req: IngestRequest) -> list[dict]:
 @app.get("/health")
 def health() -> dict:
     return {"status": "ok", "model_loaded": detector is not None}
+
+
+@app.get("/models/comparison")
+def model_comparison() -> dict:
+    path = ARTIFACTS / "comparison.json"
+    if not path.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="Model comparison results not found. Run `python ml/compare_models.py` first.",
+        )
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 @app.post("/ingest/flows")

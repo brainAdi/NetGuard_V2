@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Gauge from "./components/Gauge.jsx";
 import StatusPanel from "./components/StatusPanel.jsx";
 import TopSources from "./components/TopSources.jsx";
 import FlowTable from "./components/FlowTable.jsx";
 import TrafficChart from "./components/TrafficChart.jsx";
+import ModelComparison from "./components/ModelComparison.jsx";
 import { bucketCounts, isAlertActive, mergeEvent, mergeFlows } from "./utils";
 
 
@@ -20,6 +21,11 @@ export default function App() {
   const [onlyFloods, setOnlyFloods] = useState(false);
   const [sourceFilter, setSourceFilter] = useState(null);
   const [frozen, setFrozen] = useState(null); // snapshot of flows while the log is paused
+  const comparisonRef = useRef(null);
+
+  const scrollToComparison = () => {
+    comparisonRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   // One tick per second drives the rolling chart and the banner auto-clear.
   useEffect(() => {
@@ -111,10 +117,15 @@ export default function App() {
     <div className="app">
       <header className="topbar" data-enter>
         <span className="wordmark">NetGuard</span>
-        <span className={`live ${connected ? "live-on" : "live-off"}`}>
-          <i aria-hidden="true" />
-          {connected ? "Live" : "Reconnecting…"}
-        </span>
+        <div className="topbar-right">
+          <button type="button" className="ghost compare-btn" onClick={scrollToComparison}>
+            Compare Models ↓
+          </button>
+          <span className={`live ${connected ? "live-on" : "live-off"}`}>
+            <i aria-hidden="true" />
+            {connected ? "Live" : "Reconnecting…"}
+          </span>
+        </div>
       </header>
 
       <main>
@@ -179,6 +190,8 @@ export default function App() {
           </div>
           <FlowTable flows={logFlows} onlyFloods={onlyFloods} source={sourceFilter} paused={Boolean(frozen)} />
         </section>
+
+        <ModelComparison ref={comparisonRef} httpUrl={HTTP_URL} />
       </main>
     </div>
   );
